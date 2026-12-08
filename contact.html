@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Request a Quote | Worldstanprax Engineering Company Ltd (WEC)</title>
+  <script src="https://tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wecBlue: '#1B4978',
+            wecDark: '#0F2B48',
+            wecRed: '#C82333'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="wec-components.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Top Corporate Utility Bar -->
+  <div class="bg-wecDark text-slate-200 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <span>RC: 1571117 &nbsp;|&nbsp; TIN: 1946144-0001 &nbsp;|&nbsp; Lagos, Nigeria</span>
+      <div class="flex items-center gap-4">
+        <a href="tel:+2348067945444" class="hover:text-white">+234 806 794 5444</a>
+        <span>|</span>
+        <a href="mailto:info4wecl@gmail.com" class="hover:text-white">info4wecl@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="logo.png" alt="WEC Logo" class="h-14 w-auto object-contain" />
+        <div>
+          <span class="block font-bold text-wecBlue text-lg leading-tight">WORLDSTANPRAX</span>
+          <span class="block text-xs font-semibold text-slate-500 tracking-wider">ENGINEERING COMPANY LTD</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-700">
+        <a href="index.html" class="hover:text-wecBlue transition">Home</a>
+        <a href="about.html" class="hover:text-wecBlue transition">About &amp; Matrix</a>
+        <a href="services.html" class="hover:text-wecBlue transition">Services</a>
+        <a href="products.html" class="hover:text-wecBlue transition">Equipment Catalog</a>
+        <a href="projects.html" class="hover:text-wecBlue transition">Projects</a>
+        <a href="contact.html" class="bg-wecBlue text-white px-5 py-2.5 rounded hover:bg-wecDark transition">Request a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="bg-wecDark text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="inline-block bg-wecRed text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded mb-3">
+        Engineering Desk &amp; Site Audits
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-2">Contact WEC Engineering</h1>
+      <p class="text-slate-300">Schedule a 14-day industrial load audit, request an OEM quote, or request our vendor pre-qualification pack.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid lg:grid-cols-12 gap-10 items-start">
+
+    <!-- Interactive Quote Form -->
+    <div class="lg:col-span-7 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+      <h2 class="text-2xl font-bold text-wecDark mb-4">Request a Quote or Site Audit</h2>
+      
+      <form action="https://formsubmit.co/info4wecl@gmail.com" method="POST" class="space-y-4">
+        <input type="hidden" name="_subject" value="New WECL Engineering Inquiry / Site Audit Request">
+        <input type="hidden" name="_cc" value="worldstanprax@gmail.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div>
+          <label class="block text-sm font-semibold mb-1 text-slate-700">Full Name / Company Name</label>
+          <input 
+            type="text" 
+            name="name" 
+            required 
+            placeholder="e.g. Engr. Adeyemi / Lekki Industrial Ltd"
+            class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-wecBlue"
+          >
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1 text-slate-700">Phone / WhatsApp</label>
+            <input 
+              type="tel" 
+              name="phone" 
+              required 
+              placeholder="+234..."
+              class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-wecBlue"
+            >
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-1 text-slate-700">Email Address</label>
+            <input 
+              type="email" 
+              name="email" 
+              required 
+              placeholder="you@example.com"
+              class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-wecBlue"
+            >
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1 text-slate-700">Service / Equipment Interest</label>
+          <select 
+            id="serviceSelect"
+            name="service" 
+            class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-wecBlue"
+          >
+            <option value="Industrial HV/LV Power & Transformers">Industrial HV/LV Power &amp; Transformers</option>
+            <option value="Commercial Solar PV & Lithium BESS">Commercial Solar PV &amp; Lithium BESS</option>
+            <option value="OEM Switchgear, Breakers & Custom ATS Panels">OEM Switchgear, Breakers &amp; Custom ATS Panels</option>
+            <option value="NEMSA Smart Sub-Metering">NEMSA Smart Sub-Metering</option>
+            <option value="Preventive Maintenance & Site Audit">Preventive Maintenance &amp; Site Audit</option>
+            <option value="Vendor Pre-Qualification & Compliance Dossier">Vendor Pre-Qualification &amp; Compliance Dossier</option>
+            <option value="Predictive AgTech & Solar Irrigation">Predictive AgTech &amp; Solar Irrigation</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1 text-slate-700">Project Details &amp; Location</label>
+          <textarea 
+            name="details" 
+            rows="4" 
+            required 
+            placeholder="Briefly describe your project scope, load requirements, and site location..."
+            class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-wecBlue"
+          ></textarea>
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full bg-wecRed hover:bg-red-700 text-white font-bold py-3.5 px-6 rounded-lg shadow transition cursor-pointer"
+        >
+          Submit Engineering Inquiry
+        </button>
+      </form>
+    </div>
+
+    <!-- Direct Office & Response Info -->
+    <div class="lg:col-span-5 space-y-6">
+      <div class="bg-wecDark text-white p-8 rounded-xl shadow-sm">
+        <h3 class="text-xl font-bold mb-4 border-b border-white/15 pb-3">Direct Engineering Channels</h3>
+        <div class="space-y-4 text-sm text-slate-200">
+          <div>
+            <strong class="block text-white">Operational Headquarters (Lekki):</strong>
+            Plot 11, Block 48, Opp. N.E.P.Z Authority, Lekki Phase 1, Lagos
+          </div>
+          <div>
+            <strong class="block text-white">Surulere Operations Office:</strong>
+            10, Airways Ijeshatedo, Surulere, Lagos, Nigeria
+          </div>
+          <div>
+            <strong class="block text-white">24/7 Field &amp; Quote Hotlines:</strong>
+            +234 806 794 5444 &nbsp;|&nbsp; +234 705 145 8555
+          </div>
+          <div>
+            <strong class="block text-white">Corporate Emails:</strong>
+            info4wecl@gmail.com &nbsp;|&nbsp; worldstanprax@gmail.com
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+        <h4 class="font-bold text-wecDark mb-2">Need a Quick Diesel Offset Estimate First?</h4>
+        <p class="text-sm text-slate-600 mb-4">Use our kVA hybrid savings tool to model annual fuel and OPEX reductions before booking an on-site audit.</p>
+        <a href="calculator.html" class="inline-block bg-wecBlue hover:bg-wecDark text-white text-sm font-semibold px-5 py-2.5 rounded transition">
+          Open Savings Calculator &rarr;
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-wecDark text-slate-300 py-12 text-sm mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="text-white font-bold text-base mb-3">WORLDSTANPRAX ENGINEERING CO. LTD</h4>
+        <p class="mb-2">RC: 1571117 &nbsp;|&nbsp; TIN: 1946144-0001</p>
+        <p class="text-slate-400">Electrical Power Solutions • Renewable Energy • Industrial Procurement &amp; Contracting</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-base mb-3">Our Locations</h4>
+        <p class="mb-2"><strong class="text-white">Head Office:</strong> 10, Airways Ijeshatedo, Surulere, Lagos, Nigeria</p>
+        <p><strong class="text-white">Tech Hub:</strong> Plot 11, Block 48, Opp. N.E.P.Z Authority, Lekki Phase 1, Lagos</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-base mb-3">Direct Contact</h4>
+        <p class="mb-1">Phone / WhatsApp: +234 806 794 5444 | +234 705 145 8555</p>
+        <p class="mb-1">Email: info4wecl@gmail.com | worldstanprax@gmail.com</p>
+        <p>Web: https://wecplus.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const inquiry = params.get('inquiry');

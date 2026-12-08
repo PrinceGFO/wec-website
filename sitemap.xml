@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://sitemaps.org">
+  <url><loc>https://wecplus.com</loc><priority>1.0</priority></url>
+  <url><loc>https://wecplus.comservices.html</loc><priority>0.9</priority></url>
+  <url><loc>https://wecplus.comproducts.html</loc><priority>0.9</priority></url>
+  <url><loc>https://wecplus.comcalculator.html</loc><priority>0.9</priority></url>
+  <url><loc>https://wecplus.comprocurement.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wecplus.comprojects.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wecplus.comabout.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wecplus.comcontact.html</loc><priority>0.9</priority></url>
+</urlset>

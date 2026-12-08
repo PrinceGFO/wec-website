@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Projects | Worldstanprax Engineering Company Ltd (WEC)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--wec-navy, #1B4978);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--wec-navy, #1B4978);
+      color: #ffffff;
+      border-color: var(--wec-navy, #1B4978);
+    }
+    .project-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .project-link {
+      color: var(--wec-accent, #C82333);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .project-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Corporate Utility Bar -->
+  <div>
+    <div class="max-w-7xl">
+      <span>RC: 1571117 &nbsp;|&nbsp; TIN: 1946144-0001 &nbsp;|&nbsp; Incorporated March 2019 &nbsp;|&nbsp; Lekki Phase 1, Lagos</span>
+      <div>
+        <a href="tel:+2348067945444">+234 806 794 5444</a> &nbsp;|&nbsp;
+        <a href="mailto:info4wecl@gmail.com">info4wecl@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="max-w-7xl">
+      <a href="index.html" class="flex">
+        <img src="wec-logo.png.jpg" alt="WEC Logo" onerror="this.src='logo.png'" />
+        <div>
+          <span class="block font-bold">WORLDSTANPRAX</span>
+          <span class="block text-xs">ENGINEERING COMPANY LTD</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About &amp; Matrix</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Equipment Catalog</a>
+        <a href="projects.html" style="color: var(--wec-accent); border-bottom: 2px solid var(--wec-accent); padding-bottom: 4px;">Projects</a>
+        <a href="contact.html">Request a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Executive Header -->
+  <section>
+    <div class="max-w-7xl">
+      <div>
+        <span class="inline-block">Field Execution &amp; Commissioning</span>
+        <h1>Sample Field Deployments &amp; Engineering Execution</h1>
+        <p>Proven substation, protection, solar PV, and optical surveying work across Lagos &amp; Ogun State.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Category Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Field Deployments</button>
+      <button class="filter-btn" data-filter="substation">HV/LV Substations &amp; Cabling</button>
+      <button class="filter-btn" data-filter="protection">Earthing &amp; Testing</button>
+      <button class="filter-btn" data-filter="solar">Solar Hybrid &amp; Site Surveys</button>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3" id="projectsGrid">
+
+      <div class="bg-white rounded-xl project-card" data-category="substation">
+        <img src="images/project-01.jpg" alt="Transformer & Feeder Coupling" style="object-fit: cover;" onerror="this.style.display='none'">
+        <span class="bg-wecBlue text-xs">PROJECT SAMPLE 01</span>
+        <h3>Transformer &amp; Feeder Coupling</h3>
+        <p>Complete outdoor transformer installation with civil plinth mounting, heavy-duty armored feeder routing, and industrial switchgear integration.</p>
+        <div class="project-meta">
+          <span style="color: #64748b; font-weight: 600;">Standard: IEC / NEMSA</span>
+          <a href="contact.html?inquiry=Inquiry%20regarding%20Transformer%20%26%20Feeder%20Coupling%20Installation" class="project-link">Request Quote &rarr;</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl project-card" data-category="substation">
+        <img src="images/project-02.jpg" alt="3-Phase HV/LV Cable Termination" style="object-fit: cover;" onerror="this.style.display='none'">
+        <span class="bg-wecBlue text-xs">PROJECT SAMPLE 02</span>
+        <h3>3-Phase HV/LV Cable Termination</h3>
+        <p>Precision heat-shrink phase termination (L1, L2, L3) and industrial earthing inside heavy-duty feeder pillars.</p>
+        <div class="project-meta">
+          <span style="color: #64748b; font-weight: 600;">Scope: 11kV / 33kV LV</span>
+          <a href="contact.html?inquiry=Inquiry%20regarding%203-Phase%20HV%2FLV%20Cable%20Termination" class="project-link">Request Quote &rarr;</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl project-card" data-category="protection">
+        <img src="images/project-03.jpg" alt="Earth Resistance Verification 0.74 Ohm" style="object-fit: cover;" onerror="this.style.display='none'">
+        <span class="bg-wecRed text-xs">PROJECT SAMPLE 03</span>
+        <h3>Earth Resistance Verification (0.74&Omega;)</h3>
+        <p>Certified digital earth-pit and surge-protection testing achieving 0.74&Omega;—strictly compliant with IEC/SON standards under 1.0&Omega;.</p>
+        <div class="project-meta">
+          <span style="color: #64748b; font-weight: 600;">Result: 0.74&Omega; (&lt;1.0&Omega;)</span>
+          <a href="contact.html?inquiry=Inquiry%20regarding%20Certified%20Earth%20Resistance%20%26%20Surge%20Testing" class="project-link">Book Test &rarr;</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl project-card" data-category="solar">
+        <img src="images/project-04.jpg" alt="Commercial Rooftop Solar PV Array" style="object-fit: cover;" onerror="this.style.display='none'">
+        <span class="bg-wecRed text-xs">PROJECT SAMPLE 04</span>
+        <h3>Commercial Rooftop Solar PV Array</h3>
+        <p>Structural roof mounting, DC string wiring, surge protection, and hybrid inverter integration engineered to slash diesel fuel expenditure.</p>
+        <div class="project-meta">
+          <span style="color: #64748b; font-weight: 600;">OPEX Cut: Up to 60%</span>
+          <a href="calculator.html" class="project-link">Estimate Savings &rarr;</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl project-card" data-category="solar">
+        <img src="images/project-05.jpg" alt="Site Survey & Infrastructure Layout" style="object-fit: cover;" onerror="this.style.display='none'">
+        <span class="bg-wecBlue text-xs">PROJECT SAMPLE 05</span>
+        <h3>Site Survey &amp; Turnkey Infrastructure Layout</h3>
+        <p>Precision optical surveying, load auditing, and civil/electrical layout planning across Lagos and the Lagos–Ibadan industrial corridor.</p>
+        <div class="project-meta">
+          <span style="color: #64748b; font-weight: 600;">Turnaround: 14 Days</span>
+          <a href="contact.html?inquiry=Inquiry%20regarding%20Industrial%20Site%20Survey%20%26%20Load%20Audit" class="project-link">Schedule Audit &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- CTA Banner -->
+  <section class="bg-wecBlue">
+    <div class="max-w-7xl">
+      <div>
+        <h2>Planning a Substation, Solar Hybrid, or Earthing Upgrade?</h2>
+        <p>Our Lekki Phase 1 and Surulere field engineering teams deploy across Lagos and the Lagos–Ibadan industrial axis.</p>
+      </div>
+      <a href="contact.html">Request Site Inspection</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="max-w-7xl grid">
+      <div>
+        <h4>WORLDSTANPRAX ENGINEERING CO. LTD</h4>
+        <p>RC: 1571117 &nbsp;|&nbsp; TIN: 1946144-0001 &nbsp;|&nbsp; Est. March 2019</p>
+        <p>Electrical Engineering • Predictive AgTech • Decentralized Renewable Energy</p>
+      </div>
+      <div>
+        <h4>Operational Locations</h4>
+        <p><strong>Operational HQ:</strong> Plot 11, Block 48, Opp. N.E.P.Z Authority, Lekki Phase 1, Lagos</p>
+        <p><strong>Surulere Office:</strong> 10, Airways Ijeshatedo, Surulere, Lagos, Nigeria</p>
+      </div>
+      <div>
+        <h4>Direct Contact</h4>
+        <p>Phone / WhatsApp: +234 806 794 5444 | +234 705 145 8555</p>
+        <p>Email: info4wecl@gmail.com | worldstanprax@gmail.com</p>
+        <p>Web: https://wecplus.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="wec-components.js"></script>
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

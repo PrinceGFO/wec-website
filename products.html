@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equipment Catalog | Worldstanprax Engineering Company Ltd (WEC)</title>
+  <script src="https://tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wecBlue: '#1B4978',
+            wecDark: '#0F2B48',
+            wecRed: '#C82333'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="wec-components.js" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Top Corporate Utility Bar -->
+  <div class="bg-wecDark text-slate-200 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <span>RC: 1571117 &nbsp;|&nbsp; TIN: 1946144-0001 &nbsp;|&nbsp; Lagos, Nigeria</span>
+      <div class="flex items-center gap-4">
+        <a href="tel:+2348067945444" class="hover:text-white">+234 806 794 5444</a>
+        <span>|</span>
+        <a href="mailto:info4wecl@gmail.com" class="hover:text-white">info4wecl@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="logo.png" alt="WEC Logo" class="h-14 w-auto object-contain" />
+        <div>
+          <span class="block font-bold text-wecBlue text-lg leading-tight">WORLDSTANPRAX</span>
+          <span class="block text-xs font-semibold text-slate-500 tracking-wider">ENGINEERING COMPANY LTD</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-700">
+        <a href="index.html" class="hover:text-wecBlue transition">Home</a>
+        <a href="about.html" class="hover:text-wecBlue transition">About &amp; Matrix</a> 
+        <a href="services.html" class="hover:text-wecBlue transition">Services</a>
+        <a href="products.html" class="text-wecBlue font-bold border-b-2 border-wecRed pb-1">Equipment Catalog</a>
+        <a href="projects.html" class="hover:text-wecBlue transition">Projects</a>
+        <a href="contact.html" class="bg-wecBlue text-white px-5 py-2.5 rounded hover:bg-wecDark transition">Request a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="bg-wecDark text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-bold mb-2">OEM Equipment &amp; Solutions Catalog</h1>
+        <p class="text-slate-300">Certified ABB, Schneider, ATESS, Solis, SAJ, Felicity Solar, Yuanchen, Skipper &amp; Chris-Ejik equipment.</p>
+      </div>
+      <div class="w-full lg:w-80">
+        <input
+          type="text"
+          id="catalogSearch"
+          placeholder="Search OEM, kW, breaker, meter..."
+          class="w-full px-4 py-2.5 rounded-lg text-slate-900 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-wecRed"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+
+    <!-- Interactive Category Tabs -->
+    <div class="flex flex-wrap gap-3 border-b border-slate-200 pb-4">
+      <button class="cat-btn bg-wecBlue text-white font-semibold text-sm px-4 py-2 rounded-lg transition cursor-pointer" data-cat="all">All Equipment</button>
+      <button class="cat-btn bg-white text-slate-700 border border-slate-300 hover:border-wecBlue font-semibold text-sm px-4 py-2 rounded-lg transition cursor-pointer" data-cat="power">Power &amp; Switchgear</button>
+      <button class="cat-btn bg-white text-slate-700 border border-slate-300 hover:border-wecBlue font-semibold text-sm px-4 py-2 rounded-lg transition cursor-pointer" data-cat="solar">Solar Inverters &amp; BESS</button>
+      <button class="cat-btn bg-white text-slate-700 border border-slate-300 hover:border-wecBlue font-semibold text-sm px-4 py-2 rounded-lg transition cursor-pointer" data-cat="metering">NEMSA Smart Metering</button>
+    </div>
+
+    <!-- Category 1: Power & Switchgear -->
+    <div class="catalog-section" data-section="power">
+      <h2 class="text-2xl font-bold text-wecDark border-b-2 border-wecBlue pb-2 mb-6">Power Distribution, Switchgear &amp; Backup</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-transformer.jpg" alt="Oil-Immersed Power Transformer" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecRed text-white text-xs font-bold px-2 py-0.5 rounded w-fit">ABB &amp; YUANCHEN POWER</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">Oil-Immersed Power &amp; Distribution Transformers</h3>
+            <p class="text-sm text-slate-600 mb-4">11kV/33kV industrial transformers with corrugated cooling fins, porcelain HV/LV bushings, low losses, full oil filtration &amp; commissioning.</p>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20ABB%20%2F%20Yuanchen%2011kV%2F33kV%20Power%20Transformer" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-breakers.jpg" alt="Schneider Motorized Breakers & MCCBs" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecRed text-white text-xs font-bold px-2 py-0.5 rounded w-fit">SCHNEIDER ELECTRIC</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">Motorized Breakers, ACBs &amp; MCCBs</h3>
+            <p class="text-sm text-slate-600 mb-4">Genuine high-breaking-capacity circuit breakers for automated load switching, overload, and short-circuit protection.</p>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20Schneider%20Electric%20Motorized%20Breakers%20%2F%20ACBs%20%2F%20MCCBs" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-ats-gen.jpg" alt="Control Panels, ATS & Generators" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecBlue text-white text-xs font-bold px-2 py-0.5 rounded w-fit">CUSTOM FABRICATION &amp; STANDBY</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">Control Panels, ATS &amp; Soundproof Generators</h3>
+            <p class="text-sm text-slate-600 mb-4">In-house IP-rated distribution boards, PLC/MCC enclosures, motorized ATS units, and acoustic-canopy diesel generators.</p>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20Custom%20ATS%20Control%20Panel%20%2F%20Soundproof%20Generator" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category 2: Commercial Solar & BESS -->
+    <div class="catalog-section" data-section="solar">
+      <h2 class="text-2xl font-bold text-wecDark border-b-2 border-wecRed pb-2 mb-6">Commercial &amp; Industrial Solar, Inverters &amp; Storage</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-atess-hps.jpg" alt="ATESS HPS100KTL Hybrid Inverter" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecBlue text-white text-xs font-bold px-2 py-0.5 rounded w-fit">ATESS POWER</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">HPS100KTL / HPS125KTL Hybrid Inverter</h3>
+            <ul class="text-sm text-slate-600 list-disc pl-4 space-y-1 mb-4">
+              <li>100kW / 125kW all-in-one commercial hybrid</li>
+              <li>Parallel up to 10 units for MW scaling</li>
+              <li>IP65 weatherproof with 2x PV overrating</li>
+            </ul>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20ATESS%20HPS100KTL%20%2F%20HPS125KTL%20Hybrid%20Inverter" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-atess-bess.jpg" alt="ATESS Modular Stackable Lithium BESS" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecBlue text-white text-xs font-bold px-2 py-0.5 rounded w-fit">ATESS BESS</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">Modular Stackable Lithium Battery Storage</h3>
+            <ul class="text-sm text-slate-600 list-disc pl-4 space-y-1 mb-4">
+            <li>High-voltage C&amp;I rack-free stackable design</li>
+              <li>Integrated smart BMS &amp; active thermal cooling</li>
+              <li>Pairs seamlessly with ATESS HPS/PCS systems</li>
+            </ul>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20ATESS%20Modular%20Stackable%20Lithium%20BESS" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-solis.jpg" alt="Solis 30-60kW Hybrid Inverter" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecBlue text-white text-xs font-bold px-2 py-0.5 rounded w-fit">SOLIS</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">Solis 30–60kW Three-Phase Hybrid Inverter</h3>
+            <ul class="text-sm text-slate-600 list-disc pl-4 space-y-1 mb-4">
+              <li>Dedicated smart load, generator &amp; backup ports</li>
+              <li>Supports unbalanced three-phase loads</li>
+              <li>Intelligent EMS for peak shaving &amp; diesel sync</li>
+            </ul>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20Solis%2030-60kW%20Three-Phase%20Hybrid%20Inverter" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-saj.jpg" alt="SAJ CH3 Series 1500VDC Hybrid Inverter" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecBlue text-white text-xs font-bold px-2 py-0.5 rounded w-fit">SAJ ELECTRIC</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">SAJ CH3 Series 1500VDC Hybrid Inverter</h3>
+            <ul class="text-sm text-slate-600 list-disc pl-4 space-y-1 mb-4">
+              <li>Utility &amp; C&amp;I 1500VDC high-efficiency architecture</li>
+              <li>Up to 20 units in off-grid parallel expansion</li>
+              <li>IP65 outdoor-rated for heavy microgrids</li>
+            </ul>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20SAJ%20CH3%20Series%201500VDC%20Hybrid%20Inverter" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-felicity.jpg" alt="Felicity Solar FLA24300 LiFePO4 Battery" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecBlue text-white text-xs font-bold px-2 py-0.5 rounded w-fit">FELICITY SOLAR</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">FLA24300 LiFePO4 Battery Pack</h3>
+            <ul class="text-sm text-slate-600 list-disc pl-4 space-y-1 mb-4">
+              <li>25.6V / 300Ah (7.68kWh) Lithium Iron Phosphate</li>
+              <li>6,000+ cycle life with built-in smart BMS &amp; LCD</li>
+              <li>Ideal for clinics, offices, homes &amp; telecom sites</li>
+            </ul>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20Felicity%20Solar%20FLA24300%20LiFePO4%20Battery%20Pack" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category 3: Smart Sub-Metering -->
+    <div class="catalog-section" data-section="metering">
+      <h2 class="text-2xl font-bold text-wecDark border-b-2 border-wecBlue pb-2 mb-6">NEMSA-Certified Smart Sub-Metering</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-skipper-meter.jpg" alt="Skipper Nigeria SNL-ST-3P Smart Meter" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecRed text-white text-xs font-bold px-2 py-0.5 rounded w-fit">SKIPPER NIGERIA</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">SNL-ST-3P Three-Phase Four-Wire Smart Meter</h3>
+            <p class="text-sm text-slate-600 mb-4">STS-compliant keypad prepaid metering (DLMS protocol), 3×230/400V, 5(100)A with integrated MCB, IP54 tamper-evident enclosure. NEMSA certified for estates and malls.</p>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20Skipper%20SNL-ST-3P%20Three-Phase%20Smart%20Meter" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+
+        <div class="product-card bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <img src="images/prod-chrisejik-meter.jpg" alt="Chris-Ejik STS Prepaid Smart Meter" class="w-full h-48 object-contain mb-4 rounded bg-slate-50 p-2" onerror="this.style.display='none'">
+            <span class="bg-wecRed text-white text-xs font-bold px-2 py-0.5 rounded w-fit">CHRIS-EJIK POWER</span>
+            <h3 class="font-bold text-lg text-wecDark mt-2 mb-2">Single &amp; Three-Phase STS Smart Sub-Meters</h3>
+            <p class="text-sm text-slate-600 mb-4">Dual-source (Grid + Solar/Generator) tariff-switching prepaid meters with automated vending token management for commercial plazas, estates, and industrial parks.</p>
+          </div>
+          <a href="contact.html?inquiry=OEM%20Quote%20Request%3A%20Chris-Ejik%20Dual-Source%20STS%20Prepaid%20Smart%20Meters" class="mt-4 inline-block text-center bg-slate-100 hover:bg-wecBlue hover:text-white text-wecDark font-semibold text-sm py-2.5 px-4 rounded transition">Request OEM Quote &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-wecDark text-slate-300 py-12 text-sm mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="text-white font-bold text-base mb-3">WORLDSTANPRAX ENGINEERING CO. LTD</h4>
+        <p class="mb-2">RC: 1571117 &nbsp;|&nbsp; TIN: 1946144-0001</p>
+        <p class="text-slate-400">Electrical Power Solutions • Renewable Energy • Industrial Procurement &amp; Contracting</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-base mb-3">Our Locations</h4>
+        <p class="mb-2"><strong class="text-white">Head Office:</strong> 10, Airways Ijeshatedo, Surulere, Lagos, Nigeria</p>
+        <p><strong class="text-white">Tech Hub:</strong> Plot 11, Block 48, Opp. N.E.P.Z Authority, Lekki Phase 1, Lagos</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-base mb-3">Direct Contact</h4>
+        <p class="mb-1">Phone / WhatsApp: +234 806 794 5444 | +234 705 145 8555</p>
+        <p class="mb-1">Email: info4wecl@gmail.com | worldstanprax@gmail.com</p>
+        <p>Web: https://wecplus.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const sections = document.querySelectorAll('.catalog-section');
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach(b => {
+          b.classList.remove('bg-wecBlue', 'text-white');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+        });
+        btn.classList.add('bg-wecBlue', 'text-white');
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+
+        const target = btn.getAttribute('data-cat');
+        sections.forEach(sec => {
+          sec.style.display = (target === 'all' || sec.getAttribute('data-section') === target) ? '' : 'none';
+        });
+      });
+    });
+
+    const searchInput = document.getElementById('catalogSearch');
+    const cards = document.querySelectorAll('.product-card');
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(term) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
