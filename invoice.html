@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEC Quotation, Invoice & Receipt Generator</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0F2B48" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { wecBlue: '#1B4978', wecDark: '#0F2B48', wecRed: '#C82333' }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .sheet { box-shadow: none !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; padding: 10mm !important; }
+      input, textarea, select { border: none !important; background: transparent !important; resize: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-200 text-slate-800 font-sans p-4">
+
+  <!-- Control Toolbar (Hidden when printing/saving PDF) -->
+  <div class="no-print max-w-4xl mx-auto bg-wecDark text-white p-4 rounded-lg shadow mb-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="index.html" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-2 rounded">← Home</a>
+      <select id="docType" onchange="updateDocType()" class="bg-white text-wecDark font-bold text-sm px-3 py-2 rounded">
+        <option value="QUOTATION">QUOTATION</option>
+        <option value="INVOICE">INVOICE</option>
+        <option value="RECEIPT">OFFICIAL RECEIPT</option>
+      </select>
+      <label class="flex items-center gap-1.5 text-sm cursor-pointer">
+        <input type="checkbox" id="vatToggle" checked onchange="calculateTotals()" class="w-4 h-4 accent-wecRed" />
+        <span>Include 7.5% VAT</span>
+      </label>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="addRow()" class="bg-wecBlue hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2 rounded">+ Add Item</button>
+      <button onclick="window.print()" class="bg-wecRed hover:bg-red-700 text-white text-sm font-bold px-4 py-2 rounded shadow">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <!-- AI Bulk Price Estimator (Hidden when printing/saving PDF) -->
+  <div class="no-print max-w-4xl mx-auto bg-white border-l-4 border-wecBlue p-4 rounded-lg shadow mb-4">
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="text-sm font-bold text-wecDark">AI Bulk Market Price Estimator (Lagos / NGN ₦)</h2>
+      <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+        <input type="checkbox" id="clearExisting" checked class="accent-wecBlue" />
+        <span>Replace existing rows</span>
+      </label>
+    </div>
+    <textarea id="aiItemInput" rows="3" placeholder="Paste multiple items or a BOQ list here... e.g.&#10;2 units 100kW Solis Hybrid Inverter&#10;50m 4-core 95mm armored cable&#10;4pcs Schneider 400A MCCB" class="w-full text-xs p-2.5 border border-slate-300 rounded focus:outline-none focus:border-wecBlue mb-2"></textarea>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button" id="aiFetchBtn" onclick="fetchMarketPrices()" class="bg-wecBlue hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded shadow transition">
+        Fetch Current Prices &amp; Populate Table
+      </button>
+      <span id="aiStatus" class="text-xs font-semibold text-slate-600"></span>
+    </div>
+  </div>
+
+  <!-- Printable Document Sheet -->
+  <div class="sheet max-w-4xl mx-auto bg-white p-8 shadow-lg text-xs">
+    
+    <!-- Company Header -->
+    <div class="flex justify-between items-start border-b-2 border-wecBlue pb-4 mb-4">
+      <img src="logo.png" alt="WEC Logo" class="h-16 w-auto object-contain" />
+      <div class="text-right">
+        <h1 class="text-xl font-extrabold text-wecBlue tracking-wide">WORLDSTANPRAX ENGINEERING COMPANY LTD</h1>
+        <p class="font-bold text-slate-700">RC: 1571117 &nbsp;|&nbsp; TIN: 1946144-0001</p>
+        <p class="text-[11px] text-slate-600 mt-0.5">Engineering • Electrical Power Solutions • Renewable Energy Solutions</p>
+        <p class="text-[11px] text-slate-600">• Procurement &amp; Supply • Consultancy • Technical Marketing • General Contractor</p>
+      </div>
+    </div>
+
+    <!-- Operational Offices -->
+    <div class="bg-slate-50 border border-slate-200 p-3 rounded mb-4 text-[11px] leading-relaxed">
+      <p class="font-bold text-wecBlue mb-0.5">OPERATIONAL OFFICES:</p>
+      <p>• <strong>HQ:</strong> 10, Airways Ijeshatedo, Surulere, Lagos, Nigeria.</p>
+      <p>• <strong>Tech Hub:</strong> Plot 11, Block 46, Opposite N.E.P.Z Authority, Lekki Phase 1, Lekki, Lagos, Nigeria.</p>
+      <p><strong>CONTACTS:</strong> Phone: +234 806 794 5444, +234 705 145 8555 &nbsp;|&nbsp; <strong>Web:</strong> https://wecplus.com &nbsp;|&nbsp; <strong>Emails:</strong> info4wecl@gmail.com, worldstanprax@gmail.com</p>
+    </div>
+
+    <!-- Client & Reference Grid -->
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div class="border border-slate-300 p-3 rounded">
+        <p class="font-bold text-wecBlue mb-1.5">PREPARED FOR (CLIENT):</p>
+        <div class="space-y-1">
+          <div class="flex gap-1"><span class="font-semibold whitespace-nowrap">Client / Company:</span><input type="text" placeholder="Enter client or company name" class="w-full border-b border-slate-300 focus:outline-none font-medium" /></div>
+          <div class="flex gap-1"><span class="font-semibold whitespace-nowrap">Address:</span><input type="text" placeholder="Enter client address" class="w-full border-b border-slate-300 focus:outline-none" /></div>
+          <div class="flex gap-1"><span class="font-semibold whitespace-nowrap">Phone / Email:</span><input type="text" placeholder="Enter phone or email" class="w-full border-b border-slate-300 focus:outline-none" /></div>
+        </div>
+      </div>
+      <div class="border border-slate-300 p-3 rounded">
+        <p id="refHeading" class="font-bold text-wecBlue mb-1.5">QUOTATION REFERENCE:</p>
+        <div class="space-y-1">
+          <div class="flex gap-1"><span id="refLabel" class="font-semibold whitespace-nowrap">Quote No.:</span><input type="text" value="WECL-QT-2026-003" class="w-full border-b border-slate-300 focus:outline-none font-medium" /></div>
+          <div class="flex gap-1"><span class="font-semibold whitespace-nowrap">Date Issued:</span><input type="text" id="dateIssued" class="w-full border-b border-slate-300 focus:outline-none" /></div>
+          <div class="flex gap-1"><span id="validLabel" class="font-semibold whitespace-nowrap">Valid Until:</span><input type="text" value="7 Days from Issue" class="w-full border-b border-slate-300 focus:outline-none" /></div>
+          <p><span class="font-semibold">Currency:</span> Nigerian Naira (NGN / ₦)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject Line -->
+    <div class="mb-3 flex items-center gap-2">
+      <span class="font-bold text-wecDark whitespace-nowrap">SUBJECT:</span>
+      <input type="text" value="QUOTE FOR ELECTRICAL ENGINEERING SERVICES & EQUIPMENT SUPPLY" class="w-full font-bold text-wecDark uppercase border-b border-slate-300 focus:outline-none" />
+    </div>
+
+    <!-- Line Items Table -->
+    <table class="w-full border-collapse border border-slate-300 mb-5">
+      <thead>
+        <tr class="bg-wecDark text-white text-left">
+          <th class="p-2 w-10 text-center">S/N</th>
+          <th class="p-2">Description of Work</th>
+          <th class="p-2 w-28 text-center">Qty / Unit</th>
+          <th class="p-2 w-32 text-right">Unit Price (₦)</th>
+          <th class="p-2 w-32 text-right">Total (₦)</th>
+          <th class="p-2 w-8 no-print"></th>
+        </tr>
+      </thead>
+      <tbody id="itemsBody"></tbody>
+    </table>
+   <!-- Payment Details & Totals -->
+    <div class="grid grid-cols-12 gap-4 items-start mb-6">
+      <div class="col-span-7 bg-slate-50 border border-slate-300 p-3 rounded">
+        <p class="font-bold text-wecBlue mb-1">OFFICIAL PAYMENT ACCOUNT DETAILS</p>
+        <p><strong>Account Name:</strong> Worldstanprax Engineering Company Ltd</p>
+        <p><strong>Bank Name:</strong> Zenith Bank</p>
+        <p><strong>Account Number:</strong> 1016284787</p>
+      </div>
+      <div class="col-span-5 border border-slate-300 rounded overflow-hidden">
+        <div class="flex justify-between p-2 border-b border-slate-200">
+          <span class="font-bold">Subtotal</span>
+          <span id="subtotalDisplay" class="font-bold">₦0.00</span>
+        </div>
+        <div id="vatRow" class="flex justify-between p-2 border-b border-slate-200">
+          <span class="font-bold">VAT (7.5%)</span>
+          <span id="vatDisplay" class="font-bold">₦0.00</span>
+        </div>
+        <div class="flex justify-between p-2.5 bg-wecDark text-white text-sm">
+          <span class="font-bold">Grand Total</span>
+          <span id="grandTotalDisplay" class="font-extrabold">₦0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terms & Signatures -->
+    <div class="border border-slate-200 bg-slate-50 p-3 rounded mb-8 text-[11px]">
+      <p class="font-bold text-wecBlue mb-1">TERMS &amp; CONDITIONS</p>
+      <textarea rows="3" class="w-full bg-transparent text-slate-700 focus:outline-none">• Validity: This quotation is valid for 7 days from the date of issue due to market and equipment logistics fluctuations.
+* Payment Terms: 70% upfront mobilization payment upon acceptance; 30% balance upon completion of work.
+* Execution Timeline: Work commences immediately upon confirmation of mobilization payment.</textarea>
+    </div>
+
+    <div class="grid grid-cols-2 gap-12 pt-4">
+      <div>
+        <div class="border-t border-slate-800 pt-1">
+          <p class="font-bold text-wecDark">For: Worldstanprax Engineering Company Ltd</p>
+          <p class="text-[11px] text-slate-500">Authorized Signatory &amp; Company Stamp</p>
+        </div>
+      </div>
+      <div>
+        <div class="border-t border-slate-800 pt-1">
+          <p class="font-bold text-wecDark">Client Acceptance Signature &amp; Date</p>
+          <p class="text-[11px] text-slate-500">Name &amp; Designation</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const formatNaira = (num) => '₦' + Number(num || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    document.getElementById('dateIssued').value = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    function updateDocType() {
+      const type = document.getElementById('docType').value;
+      document.getElementById('refHeading').textContent = type + ' REFERENCE:';
+      document.getElementById('refLabel').textContent = type === 'QUOTATION' ? 'Quote No.:' : type === 'INVOICE' ? 'Invoice No.:' : 'Receipt No.:';
+      document.getElementById('validLabel').textContent = type === 'RECEIPT' ? 'Payment Status:' : 'Valid Until:';
+    }
+
+    function addRow(title = '', desc = '', qty = 1, unit = 'Lot', price = 0) {
+      const tbody = document.getElementById('itemsBody');
+      const tr = document.createElement('tr');
+      tr.className = 'border-b border-slate-200 align-top';
+
+      const tdSn = document.createElement('td');
+      tdSn.className = 'p-2 text-center font-bold sn-cell';
+      tdSn.textContent = '1';
+
+      const tdDesc = document.createElement('td');
+      tdDesc.className = 'p-2';
+      const inpTitle = document.createElement('input');
+      inpTitle.type = 'text';
+      inpTitle.value = title;
+      inpTitle.placeholder = 'Item or Service Title';
+      inpTitle.className = 'w-full font-bold text-slate-800 focus:outline-none mb-0.5';
+      const txtDesc = document.createElement('textarea');
+      txtDesc.rows = 2;
+      txtDesc.value = desc;
+      txtDesc.placeholder = 'Detailed scope or specification...';
+      txtDesc.className = 'w-full text-[11px] text-slate-600 focus:outline-none';
+      tdDesc.appendChild(inpTitle);
+      tdDesc.appendChild(txtDesc);
+
+      const tdQty = document.createElement('td');
+      tdQty.className = 'p-2 text-center';
+      const qtyWrap = document.createElement('div');
+      qtyWrap.className = 'flex items-center justify-center gap-1';
+      const inpQty = document.createElement('input');
+      inpQty.type = 'number';
+      inpQty.value = qty;
+      inpQty.min = '0';
+      inpQty.step = 'any';
+      inpQty.className = 'qty-input w-12 text-center font-semibold border-b border-slate-300 focus:outline-none';
+      inpQty.oninput = calculateTotals;
+      const inpUnit = document.createElement('input');
+      inpUnit.type = 'text';
+      inpUnit.value = unit;
+      inpUnit.className = 'w-12 text-center text-slate-600 border-b border-slate-300 focus:outline-none';
+      qtyWrap.appendChild(inpQty);
+      qtyWrap.appendChild(inpUnit);
+      tdQty.appendChild(qtyWrap);
+
+      const tdPrice = document.createElement('td');
+      tdPrice.className = 'p-2 text-right';
+      const inpPrice = document.createElement('input');
+      inpPrice.type = 'number';
+      inpPrice.value = price;
+      inpPrice.min = '0';
+      inpPrice.step = 'any';
+      inpPrice.className = 'price-input w-24 text-right font-semibold border-b border-slate-300 focus:outline-none';
+      inpPrice.oninput = calculateTotals;
+      tdPrice.appendChild(inpPrice);
+
+      const tdTotal = document.createElement('td');
+      tdTotal.className = 'p-2 text-right font-bold row-total';
+      tdTotal.textContent = '0.00';
+
+      const tdDel = document.createElement('td');
+      tdDel.className = 'p-2 text-center no-print';
+      const btnDel = document.createElement('button');
+      btnDel.textContent = 'X';
+      btnDel.className = 'text-red-500 hover:text-red-700 font-bold';
+      btnDel.onclick = function() { tr.remove(); calculateTotals(); };
+      tdDel.appendChild(btnDel);
+
+      tr.appendChild(tdSn);
+      tr.appendChild(tdDesc);
+      tr.appendChild(tdQty);
+      tr.appendChild(tdPrice);
+      tr.appendChild(tdTotal);
+      tr.appendChild(tdDel);
+      tbody.appendChild(tr);
+      calculateTotals();
+    }
+
+    function calculateTotals() {
+      const rows = document.querySelectorAll('#itemsBody tr');
+      let subtotal = 0;
+      rows.forEach(function(row, index) {
+        row.querySelector('.sn-cell').textContent = index + 1;
+        const qty = parseFloat(row.querySelector('.qty-input').value) || 0;
+        const price = parseFloat(row.querySelector('.price-input').value) || 0;
+        const total = qty * price;
+        subtotal += total;
+        row.querySelector('.row-total').textContent = total.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      });
+
+      const includeVat = document.getElementById('vatToggle').checked;
+      const vat = includeVat ? subtotal * 0.075 : 0;
+      const grandTotal = subtotal + vat;
+
+      document.getElementById('vatRow').style.display = includeVat ? 'flex' : 'none';
+      document.getElementById('subtotalDisplay').textContent = formatNaira(subtotal);
+      document.getElementById('vatDisplay').textContent = formatNaira(vat);
+      document.getElementById('grandTotalDisplay').textContent = formatNaira(grandTotal);
+    }
+
+    async function fetchMarketPrices() {
+      const input = document.getElementById('aiItemInput').value.trim();
+      const status = document.getElementById('aiStatus');
+      const btn = document.getElementById('aiFetchBtn');
+
+      if (!input) {
+        alert('Please enter a list of items first.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60', 'cursor-not-allowed');
+      status.textContent = 'Searching live Nigerian market prices...';
+
+      try {
+        const response = await fetch('/api/fetch-prices', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ itemList: input })
+        });
+
+        const items = await response.json();
+        if (!response.ok || items.error) {
+          throw new Error(items.details || items.error || 'Server error');
+        }
+
+        if (document.getElementById('clearExisting').checked) {
+          document.getElementById('itemsBody').innerHTML = '';
+        }
+
+        items.forEach(entry => {
+          addRow(
+            entry.title || 'Equipment / Material',
+            entry.desc || '',
+            entry.qty || 1,
+            entry.unit || 'Pcs',
+            entry.unitPrice || 0
+          );
+        });
+
+        status.textContent = 'Done! Added ' + items.length + ' item(s). Review unit prices below before printing.';
+      } catch (err) {
+        console.error(err);
+        status.textContent = 'Error fetching prices. Check your GEMINI_API_KEY in Netlify or try fewer items.';
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+    }
+
+    addRow('Outage Coordination & Safety Compliance', 'Liaison with local DisCo & NEMSA for feeder isolation, Permit-to-Work (PTW), and LOTO.', 1, 'Lot', 350000);
+  </script>
+</body>
+</html>
+    
+    
